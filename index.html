@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Índice de Satisfação</title>
+</head>
+<body>
+    <h1>Índice de Satisfação</h1>
+    <label for="satisfacao">Qual é o seu nível de satisfação com o nosso serviço?</label><br>
+    <input type="range" name="satisfacao" id="satisfacao" min="0" max="10" step="1">
+    <span id="valorSatisfacao">5</span><br>
+    <button onclick="verificarSatisfacao()">Enviar</button>
+    <div id="mensagem"></div>
+
+    <script>
+        var barra = document.querySelector('#satisfacao');
+        var valor = document.querySelector('#valorSatisfacao');
+
+        barra.addEventListener('input', function() {
+            valor.textContent = barra.value;
+        })
+
+        function verificarSatisfacao() {
+            var nivel = parseInt(barra.value)
+            var mensagem = document.querySelector('#mensagem');
+            if (nivel >= 9) {
+                mensagem.textContent = "Muito obrigado pelo seu feedback positivo! (Excelente!)";
+            } else if (nivel >= 7) {
+                mensagem.textContent = "Agradecemos o seu feedback. Estamos sempre buscando melhorar! (Bom)";
+            } else if (nivel >= 5) {
+                mensagem.textContent = "Lamentamos que sua experiência não tenha sido totalmente satisfatória. Vamos trabalhar para melhorar! (Regular)";
+            } else {
+                mensagem.textContent = "Sentimos muito por não termos atendido às suas expectativas. Por favor, nos diga como podemos melhorar. (Insuficiente)";
+            }
+        }
+    </script>
+</body>
+</html>
